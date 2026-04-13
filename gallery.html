@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Filming Pascian Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .masonry-item { transition: opacity 0.4s ease, transform 0.4s ease; }
+    .lightbox { position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s ease; }
+    .lightbox.open { opacity:1;pointer-events:all; }
+    .lightbox-img { max-width:90vw;max-height:85vh;object-fit:contain;border:1px solid var(--c-border); }
+    .lightbox-close { position:absolute;top:1.5rem;right:1.5rem;width:44px;height:44px;border:1px solid var(--c-border-light);display:flex;align-items:center;justify-content:center;color:var(--c-text);font-size:1rem;cursor:pointer;transition:all 0.3s; }
+    .lightbox-close:hover { border-color:var(--c-accent);color:var(--c-accent); }
+  </style>
+</head>
+<body>
+
+<div id="nav-container"></div>
+
+<!-- ─── Lightbox ─── -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lb-close"><i class="fas fa-times"></i></button>
+  <img class="lightbox-img" id="lb-img" src="" alt="">
+</div>
+
+<!-- ─── Hero ─── -->
+<section class="gallery-hero section">
+  <div class="container">
+    <div class="section-label" data-reveal>Visual Archive</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,7vw,5rem)" data-reveal data-reveal-delay="1">
+      Our <em>Gallery</em>
+    </h1>
+    <p class="section-subtitle mt-2" data-reveal data-reveal-delay="2">
+      A curated collection of photographs and film stills produced by Filming Pascian Stories — documenting events, portraits, campus life, and creative projects.
+    </p>
+
+    <!-- Filter Bar -->
+    <div class="gallery-filter mt-4" data-reveal data-reveal-delay="3">
+      <button class="filter-btn active" data-filter="all">All Works</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+      <button class="filter-btn" data-filter="portraits">Portraits</button>
+      <button class="filter-btn" data-filter="campus">Campus Life</button>
+      <button class="filter-btn" data-filter="film">Short Films</button>
+      <button class="filter-btn" data-filter="workshop">Workshops</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Masonry Grid ─── -->
+<section class="section" style="padding-top:0" id="photos">
+  <div class="container">
+    <div class="masonry-grid">
+
+      <!-- Row 1 -->
+      <div class="masonry-item tall" data-category="events" data-reveal>
+        <div class="placeholder-item" style="min-height:420px">
+          <i class="fas fa-calendar-star"></i>
+          <span>Enrollment Day 2024</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Events · Apr 2024</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Enrollment Day 2024</div>
+          <div class="cap-meta">Events · April 2024</div>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="portraits" data-reveal data-reveal-delay="1">
+        <div class="placeholder-item">
+          <i class="fas fa-portrait"></i>
+          <span>Club Portrait Series</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Portraits · Feb 2024</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Portrait Series Vol. I</div>
+          <div class="cap-meta">Portraits · February 2024</div>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="campus" data-reveal data-reveal-delay="2">
+        <div class="placeholder-item">
+          <i class="fas fa-school"></i>
+          <span>Morning Campus Shots</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Campus · Mar 2024</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Morning Light on Campus</div>
+          <div class="cap-meta">Campus Life · March 2024</div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="masonry-item wide" data-category="film" data-reveal>
+        <div class="placeholder-item" style="min-height:280px">
+          <i class="fas fa-film"></i>
+          <span>Short Film Still — "Tahanan"</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Film · Jan 2024</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">"Tahanan" — Short Film Still</div>
+          <div class="cap-meta">Short Film · January 2024</div>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="events" data-reveal data-reveal-delay="1">
+        <div class="placeholder-item">
+          <i class="fas fa-graduation-cap"></i>
+          <span>Recognition Day Coverage</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Events · Mar 2024</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Recognition Day 2024</div>
+          <div class="cap-meta">Events · March 2024</div>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="masonry-item" data-category="workshop" data-reveal>
+        <div class="placeholder-item">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <span>Photography Workshop</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Workshop · Nov 2023</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Photography Basics Workshop</div>
+          <div class="cap-meta">Workshop · November 2023</div>
+        </div>
+      </div>
+
+      <div class="masonry-item tall" data-category="portraits" data-reveal data-reveal-delay="1">
+        <div class="placeholder-item" style="min-height:420px">
+          <i class="fas fa-user-circle"></i>
+          <span>Officer Portraits 2024</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Portraits · Jun 2024</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Officer Portraits SY 2024–2025</div>
+          <div class="cap-meta">Portraits · June 2024</div>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="campus" data-reveal data-reveal-delay="2">
+        <div class="placeholder-item">
+          <i class="fas fa-seedling"></i>
+          <span>Campus Nature Series</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Campus · Sep 2023</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Campus Nature Series</div>
+          <div class="cap-meta">Campus Life · September 2023</div>
+        </div>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="masonry-item wide" data-category="events" data-reveal>
+        <div class="placeholder-item" style="min-height:260px">
+          <i class="fas fa-trophy"></i>
+          <span>Annual Film Showcase Night</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Events · May 2024</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Annual Film Showcase Night 2024</div>
+          <div class="cap-meta">Events · May 2024</div>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="film" data-reveal data-reveal-delay="1">
+        <div class="placeholder-item">
+          <i class="fas fa-video"></i>
+          <span>BTS — Documentary Shoot</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Film · Dec 2023</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Behind the Lens</div>
+          <div class="cap-meta">Short Film BTS · December 2023</div>
+        </div>
+      </div>
+
+      <!-- Row 5 -->
+      <div class="masonry-item" data-category="campus" data-reveal>
+        <div class="placeholder-item">
+          <i class="fas fa-sun"></i>
+          <span>Golden Hour at School</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Campus · Oct 2023</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Golden Hour Series</div>
+          <div class="cap-meta">Campus Life · October 2023</div>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="workshop" data-reveal data-reveal-delay="1">
+        <div class="placeholder-item">
+          <i class="fas fa-sliders-h"></i>
+          <span>Editing Workshop</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Workshop · Aug 2023</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Photo Editing Workshop</div>
+          <div class="cap-meta">Workshop · August 2023</div>
+        </div>
+      </div>
+
+      <div class="masonry-item" data-category="events" data-reveal data-reveal-delay="2">
+        <div class="placeholder-item">
+          <i class="fas fa-star"></i>
+          <span>Foundation Day Coverage</span>
+          <span style="font-size:0.6rem;color:var(--c-text-dim)">Events · Aug 2023</span>
+        </div>
+        <div class="masonry-caption">
+          <div class="cap-title">Foundation Day 2023</div>
+          <div class="cap-meta">Events · August 2023</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load More -->
+    <div style="text-align:center;margin-top:3rem" data-reveal>
+      <button class="btn btn-outline" id="load-more" onclick="this.textContent='All photos loaded ✓';this.disabled=true;this.style.opacity='0.5'">
+        <span>Load More <i class="fas fa-plus"></i></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Videos Section ─── -->
+<section class="section" style="background:var(--c-bg2);border-top:1px solid var(--c-border)" id="videos">
+  <div class="container">
+    <div class="section-label" data-reveal>Video Works</div>
+    <h2 class="section-title" style="margin-bottom:2.5rem" data-reveal data-reveal-delay="1">Short <em>Films & Reels</em></h2>
+
+    <div class="grid-3 stagger-children">
+      <div class="card hover-lift" style="overflow:hidden">
+        <div style="aspect-ratio:16/9;background:var(--c-bg3);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--c-border);position:relative">
+          <i class="fas fa-play-circle" style="font-size:3rem;color:var(--c-border-light)"></i>
+          <div style="position:absolute;bottom:0.75rem;right:0.75rem;background:rgba(0,0,0,0.7);padding:0.25rem 0.6rem;font-size:0.6rem;color:var(--c-text-muted)">12:34</div>
+        </div>
+        <div style="padding:1.25rem">
+          <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--c-accent);margin-bottom:0.5rem">Short Film · 2024</div>
+          <div style="font-family:var(--font-serif);font-size:1rem;color:var(--c-white);margin-bottom:0.5rem">"Tahanan"</div>
+          <div style="font-size:0.72rem;color:var(--c-text-muted);line-height:1.7">A story about belonging, homecoming, and the memories we leave behind within the walls of school.</div>
+        </div>
+      </div>
+
+      <div class="card hover-lift" style="overflow:hidden">
+        <div style="aspect-ratio:16/9;background:var(--c-bg3);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--c-border);position:relative">
+          <i class="fas fa-play-circle" style="font-size:3rem;color:var(--c-border-light)"></i>
+          <div style="position:absolute;bottom:0.75rem;right:0.75rem;background:rgba(0,0,0,0.7);padding:0.25rem 0.6rem;font-size:0.6rem;color:var(--c-text-muted)">8:17</div>
+        </div>
+        <div style="padding:1.25rem">
+          <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--c-accent);margin-bottom:0.5rem">Documentary · 2023</div>
+          <div style="font-family:var(--font-serif);font-size:1rem;color:var(--c-white);margin-bottom:0.5rem">"Araw-araw"</div>
+          <div style="font-size:0.72rem;color:var(--c-text-muted);line-height:1.7">A day-in-the-life documentary capturing the routines, joys, and challenges of everyday campus life.</div>
+        </div>
+      </div>
+
+      <div class="card hover-lift" style="overflow:hidden">
+        <div style="aspect-ratio:16/9;background:var(--c-bg3);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--c-border);position:relative">
+          <i class="fas fa-play-circle" style="font-size:3rem;color:var(--c-border-light)"></i>
+          <div style="position:absolute;bottom:0.75rem;right:0.75rem;background:rgba(0,0,0,0.7);padding:0.25rem 0.6rem;font-size:0.6rem;color:var(--c-text-muted)">5:02</div>
+        </div>
+        <div style="padding:1.25rem">
+          <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--c-accent);margin-bottom:0.5rem">Highlight Reel · 2024</div>
+          <div style="font-family:var(--font-serif);font-size:1rem;color:var(--c-white);margin-bottom:0.5rem">FPS Year End Reel 2024</div>
+          <div style="font-size:0.72rem;color:var(--c-text-muted);line-height:1.7">A cinematic recap of all FPS productions, events covered, and memorable moments from the school year.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-container"></div>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbClose = document.getElementById('lb-close');
+
+  document.querySelectorAll('.masonry-item').forEach(item => {
+    item.addEventListener('click', () => {
+      // In real use, swap with actual image src
+      lb.classList.add('open');
+    });
+  });
+
+  lbClose.addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', e => { if(e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
