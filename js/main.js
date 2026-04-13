@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryFilter();
   initContactForm();
   setActiveNav();
-  initShuteTransitions();
+  initShutterTransitions();
 });
 
 // ─── Navigation ────────────────────────────────────────────

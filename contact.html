@@ -159,7 +159,7 @@
 
             <div class="form-group">
               <label class="form-label">Year Level / Section</label>
-              <input type="text" class="form-input" placeholder="e.g. Grade 11 — STEM A">
+              <input type="text" class="form-input" placeholder="e.g. Grade 11 — Escher">
             </div>
 
             <div class="form-group">
@@ -311,22 +311,26 @@
 <script>
   // FAQ Accordion
   document.querySelectorAll('.faq-q').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const answer = item.querySelector('.faq-a');
-      const icon = btn.querySelector('.faq-icon');
-      const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
-
-      // Close all
-      document.querySelectorAll('.faq-a').forEach(a => { a.style.maxHeight = '0'; a.style.padding = '0 1.5rem'; });
-      document.querySelectorAll('.faq-icon').forEach(i => { i.style.transform = 'rotate(0deg)'; });
-
-      if (!isOpen) {
-        answer.style.maxHeight = answer.scrollHeight + 40 + 'px';
-        icon.style.transform = 'rotate(45deg)';
-      }
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+    // Close all
+    document.querySelectorAll('.faq-a').forEach(a => {
+      a.style.maxHeight = '0'; a.style.padding = '0 1.5rem';
     });
+    document.querySelectorAll('.faq-icon').forEach(i => {
+      i.style.transform = ''; 
+    });
+    // Open clicked (if it was closed)
+    if (!isOpen) {
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      answer.style.padding = '0 1.5rem';
+      icon.style.transform = 'rotate(45deg)';
+    }
   });
+});
 </script>
 </body>
 </html>
